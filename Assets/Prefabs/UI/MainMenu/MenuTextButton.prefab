@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u041D\u041E\u0412\u0410\u042F \u0418\u0413\u0420\u0410"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 83608998a194340409990f1c9567ac69, type: 2}
-  m_sharedMaterial: {fileID: -3956688884896824868, guid: 83608998a194340409990f1c9567ac69, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4176906b800dbba4e94ea0e3b295a33e, type: 2}
+  m_sharedMaterial: {fileID: -1866864226293646874, guid: 4176906b800dbba4e94ea0e3b295a33e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
