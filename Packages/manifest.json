@@ -2,6 +2,7 @@
   "dependencies": {
     "com.unity.burst": "2.0.0",
     "com.unity.cinemachine": "6.6.0",
+    "com.unity.cloud.gltfast": "6.21.0",
     "com.unity.collab-proxy": "2.13.6",
     "com.unity.collections": "6.6.0",
     "com.unity.ide.rider": "3.0.40",
