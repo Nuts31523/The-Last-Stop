@@ -72,6 +72,10 @@ namespace StarterAssets
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
 
+		public const string MouseSensitivityPreference = "TheLastStop.Input.MouseSensitivity";
+
+		private float _mouseSensitivity;
+
 		private const float _threshold = 0.01f;
 
 		private bool IsCurrentDeviceMouse
@@ -79,7 +83,8 @@ namespace StarterAssets
 			get
 			{
 				#if ENABLE_INPUT_SYSTEM
-				return _playerInput.currentControlScheme == "KeyboardMouse";
+				return _playerInput.currentControlScheme == "KeyboardMouse" ||
+					_playerInput.currentActionMap?.FindAction("Look")?.activeControl?.device is Mouse;
 				#else
 				return false;
 				#endif
@@ -104,6 +109,8 @@ namespace StarterAssets
 #else
 			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
+
+			_mouseSensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(MouseSensitivityPreference, 1f), .25f, 2.5f);
 
 			// reset our timeouts on start
 			_jumpTimeoutDelta = JumpTimeout;
@@ -137,8 +144,10 @@ namespace StarterAssets
 				//Don't multiply mouse input by Time.deltaTime
 				float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
 
-                _cinemachineTargetPitch += _input.look.y * RotationSpeed * deltaTimeMultiplier;
-				_rotationVelocity = _input.look.x * RotationSpeed * deltaTimeMultiplier;
+				bool mouseLook = !_input.lookFromTouch && IsCurrentDeviceMouse;
+				float rotation = RotationSpeed * deltaTimeMultiplier * (mouseLook ? _mouseSensitivity : 1f);
+				_cinemachineTargetPitch += _input.look.y * rotation;
+				_rotationVelocity = _input.look.x * rotation;
 
 				// clamp our pitch rotation
 				_cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);

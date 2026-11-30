@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace TheLastStop.Menu
@@ -19,7 +20,9 @@ namespace TheLastStop.Menu
         [SerializeField] private InputSystemUIInputModule inputModule;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button exitButton;
-        [SerializeField] private Button settingsBackButton;
+        [FormerlySerializedAs("settingsBackButton")]
+        [SerializeField] private Button settingsInitialFocus;
+        [SerializeField] private SettingsManager settingsManager;
         [SerializeField] private Button exitNoButton;
         [SerializeField] private SceneTransition sceneTransition;
 
@@ -54,8 +57,11 @@ namespace TheLastStop.Menu
 
         public void OpenSettings()
         {
-            if (!busy && activePanel == mainPanel)
-                StartCoroutine(SwitchTo(settingsPanel, settingsBackButton));
+            if (busy || activePanel != mainPanel)
+                return;
+
+            settingsManager.Open();
+            StartCoroutine(SwitchTo(settingsPanel, settingsInitialFocus));
         }
 
         public void AskToQuit()
