@@ -47,7 +47,6 @@ namespace TheLastStop
 
         private void OnTriggerStay(Collider other)
         {
-            // Recover occupancy after a script reload or an interrupted enter callback.
             OnTriggerEnter(other);
         }
 
@@ -61,7 +60,6 @@ namespace TheLastStop
         private void Update()
         {
             if (!IsAvailable) return;
-            // CharacterController teleports/disable cycles may omit OnTriggerExit.
             playerColliders.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy
                 || !triggerCollider.bounds.Intersects(c.bounds));
             if (!IsAvailable || playerInput == null || !playerInput.isActiveAndEnabled)
