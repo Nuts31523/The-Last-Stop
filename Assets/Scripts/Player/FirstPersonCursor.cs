@@ -11,6 +11,7 @@ namespace TheLastStop
         private StarterAssetsInputs inputs;
         private PlayerInput playerInput;
         private bool captured;
+        private bool gameplaySuspended;
 
         private void Awake()
         {
@@ -22,6 +23,8 @@ namespace TheLastStop
 
         private void Update()
         {
+            if (gameplaySuspended) return;
+
             if (captured && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 SetCaptured(false);
             else if (!captured && Application.isFocused && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
@@ -43,20 +46,34 @@ namespace TheLastStop
         private void SetCaptured(bool value)
         {
             captured = value;
-            inputs.cursorLocked = value;
-            inputs.cursorInputForLook = value;
+            ApplyCapture();
+        }
+
+        public void SetGameplaySuspended(bool suspended)
+        {
+            if (gameplaySuspended == suspended) return;
+
+            gameplaySuspended = suspended;
+            ApplyCapture();
+        }
+
+        private void ApplyCapture()
+        {
+            bool acceptsGameplayInput = captured && !gameplaySuspended;
+            inputs.cursorLocked = captured;
+            inputs.cursorInputForLook = acceptsGameplayInput;
             inputs.MoveInput(Vector2.zero);
             inputs.LookInput(Vector2.zero);
             inputs.JumpInput(false);
             inputs.SprintInput(false);
 
-            if (value)
+            if (acceptsGameplayInput)
                 playerInput.ActivateInput();
             else
                 playerInput.DeactivateInput();
 
-            Cursor.lockState = value ? CursorLockMode.Locked : CursorLockMode.None;
-            Cursor.visible = !value;
+            Cursor.lockState = captured ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !captured;
         }
     }
 }
