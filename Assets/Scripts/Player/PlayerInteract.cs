@@ -1,3 +1,4 @@
+using TheLastStop;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,15 +22,20 @@ public class PlayerInteract : MonoBehaviour
         Camera cam = Camera.main;
         if (cam == null) return;
 
-        Ray ray = new Ray(cam.transform.position + cam.transform.forward * 0.5f, cam.transform.forward);
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        // Keep the previous maximum reach for objects that use the shared range.
+        float rayLength = interactRange + 0.5f;
 
-        Debug.DrawRay(ray.origin, ray.direction * interactRange, Color.red, 2f);
+        Debug.DrawRay(ray.origin, ray.direction * rayLength, Color.red, 2f);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactRange))
+        if (Physics.Raycast(ray, out RaycastHit hit, rayLength))
         {
             Debug.Log("Луч уперся в объект: " + hit.collider.name);
             if (hit.collider.TryGetComponent(out IInteractable interactable))
             {
+                if (interactable is InteriorDoor door && hit.distance > door.InteractionRange)
+                    return;
+
                 interactable.Interact();
             }
             else
