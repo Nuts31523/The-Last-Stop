@@ -11,6 +11,7 @@ namespace TheLastStop
         [SerializeField] private InteractionTrigger readingZone;
         [SerializeField] private InteractionHint readingHint;
         [SerializeField] private FirstPersonCursor playerCursor;
+        [SerializeField] private AudioSource pageFlipSound;
 
         private FirstPersonController controller;
         private PlayerInteract playerInteract;
@@ -42,6 +43,7 @@ namespace TheLastStop
             playerCursor.SetGameplaySuspended(true);
             readingHint.enabled = false;
             readingView.SetActive(true);
+            if (pageFlipSound) pageFlipSound.Play();
         }
 
         private void LateUpdate()
@@ -49,7 +51,10 @@ namespace TheLastStop
             var keyboard = Keyboard.current;
             if (isOpen && Time.frameCount != openedFrame && keyboard != null &&
                 (keyboard.eKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame))
+            {
                 Close();
+                if (pageFlipSound) pageFlipSound.Play();
+            }
         }
 
         private void OnDisable() => Close();
