@@ -12,6 +12,7 @@ namespace TheLastStop
         [SerializeField] private InteractionHint readingHint;
         [SerializeField] private FirstPersonCursor playerCursor;
         [SerializeField] private AudioSource pageFlipSound;
+        [SerializeField] private AudioSource firstReadSound;
 
         private FirstPersonController controller;
         private PlayerInteract playerInteract;
@@ -19,6 +20,7 @@ namespace TheLastStop
         private bool interactWasEnabled;
         private bool hintWasEnabled;
         private bool isOpen;
+        private bool firstReadSoundScheduled;
         private int openedFrame;
 
         private void Awake()
@@ -44,6 +46,13 @@ namespace TheLastStop
             readingHint.enabled = false;
             readingView.SetActive(true);
             if (pageFlipSound) pageFlipSound.Play();
+            if (firstReadSound && !firstReadSoundScheduled)
+            {
+                var pageFlipClip = pageFlipSound ? pageFlipSound.clip : null;
+                float pageFlipDuration = pageFlipClip ? pageFlipClip.length : 0f;
+                firstReadSound.PlayDelayed(pageFlipDuration + 0.15f);
+                firstReadSoundScheduled = true;
+            }
         }
 
         private void LateUpdate()
