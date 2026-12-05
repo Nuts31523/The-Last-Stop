@@ -11566,7 +11566,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c5dbd679926bf56408ad48aa106fdd4a, type: 2}
+  - {fileID: 2100000, guid: 5f08acba135034f4793e54be86f99b31, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15101,7 +15101,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c5dbd679926bf56408ad48aa106fdd4a, type: 2}
+  - {fileID: 2100000, guid: 5f08acba135034f4793e54be86f99b31, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16142,8 +16142,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8452147295435118891, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 830762102}
   m_SourcePrefab: {fileID: 100100000, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+--- !u!1 &830762101 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8452147295435118891, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+  m_PrefabInstance: {fileID: 992887722}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &830762102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830762101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be054b889f246c8aef1557a56e890eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastStop.InteriorDoor
+  hinge: {fileID: 830762105}
+  startsOpen: 1
+  openAngle: 90
+  swingDuration: 1.1
+  interactionRange: 1.4
+  openingSounds:
+  - {fileID: 8300000, guid: 3ec8ea14deb42bb4e8a26656bf0f3645, type: 3}
+  - {fileID: 8300000, guid: d16bef5be1494613ad12920279d65e31, type: 3}
+  - {fileID: 8300000, guid: 867c09e6b82343d5872210c4b8cc6d04, type: 3}
+  closingSounds:
+  - {fileID: 8300000, guid: 43995abd1a9e49f4859f6eb5b231266c, type: 3}
+  - {fileID: 8300000, guid: 8bfd47a4f99b48049330703077c503e3, type: 3}
+  - {fileID: 8300000, guid: 0aa163b12d6b417c8f68b2928f1244cf, type: 3}
+--- !u!4 &830762105 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1651342839778068237, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+  m_PrefabInstance: {fileID: 992887722}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &992887723 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5378489862803967229, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
@@ -22136,7 +22174,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 810818105afb57d4b9ea2787d6017599, type: 2}
+  - {fileID: 2100000, guid: 5f08acba135034f4793e54be86f99b31, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25782,7 +25820,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2eb4c47eb1f17544faaa2e3cd93a57ca, type: 2}
+  - {fileID: 2100000, guid: 5f08acba135034f4793e54be86f99b31, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -28316,7 +28354,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 810818105afb57d4b9ea2787d6017599, type: 2}
+  - {fileID: 2100000, guid: 5f08acba135034f4793e54be86f99b31, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30600,8 +30638,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8452147295435118891, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 830762104}
   m_SourcePrefab: {fileID: 100100000, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+--- !u!1 &830762103 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8452147295435118891, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+  m_PrefabInstance: {fileID: 1983410497}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &830762104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830762103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be054b889f246c8aef1557a56e890eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastStop.InteriorDoor
+  hinge: {fileID: 830762106}
+  startsOpen: 0
+  openAngle: 90
+  swingDuration: 1.1
+  interactionRange: 1.4
+  openingSounds:
+  - {fileID: 8300000, guid: 3ec8ea14deb42bb4e8a26656bf0f3645, type: 3}
+  - {fileID: 8300000, guid: d16bef5be1494613ad12920279d65e31, type: 3}
+  - {fileID: 8300000, guid: 867c09e6b82343d5872210c4b8cc6d04, type: 3}
+  closingSounds:
+  - {fileID: 8300000, guid: 43995abd1a9e49f4859f6eb5b231266c, type: 3}
+  - {fileID: 8300000, guid: 8bfd47a4f99b48049330703077c503e3, type: 3}
+  - {fileID: 8300000, guid: 0aa163b12d6b417c8f68b2928f1244cf, type: 3}
+--- !u!4 &830762106 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1651342839778068237, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
+  m_PrefabInstance: {fileID: 1983410497}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1983410498 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5378489862803967229, guid: 34f759b8118f8f84884e6683361f1302, type: 3}
