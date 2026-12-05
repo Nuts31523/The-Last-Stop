@@ -12,7 +12,7 @@ namespace TheLastStop
         [SerializeField] private InteractionHint readingHint;
         [SerializeField] private FirstPersonCursor playerCursor;
         [SerializeField] private AudioSource pageFlipSound;
-        [SerializeField] private AudioSource firstReadSound;
+        [SerializeField] private RotaryTelephone telephone;
 
         private FirstPersonController controller;
         private PlayerInteract playerInteract;
@@ -20,7 +20,6 @@ namespace TheLastStop
         private bool interactWasEnabled;
         private bool hintWasEnabled;
         private bool isOpen;
-        private bool firstReadSoundScheduled;
         private int openedFrame;
 
         private void Awake()
@@ -30,9 +29,12 @@ namespace TheLastStop
             readingView.SetActive(false);
         }
 
-        public void Open()
+        public void Interact()
         {
             if (isOpen || !isActiveAndEnabled || !readingZone.IsAvailable)
+                return;
+
+            if (telephone && telephone.TryUse())
                 return;
 
             isOpen = true;
@@ -46,12 +48,11 @@ namespace TheLastStop
             readingHint.enabled = false;
             readingView.SetActive(true);
             if (pageFlipSound) pageFlipSound.Play();
-            if (firstReadSound && !firstReadSoundScheduled)
+            if (telephone)
             {
                 var pageFlipClip = pageFlipSound ? pageFlipSound.clip : null;
                 float pageFlipDuration = pageFlipClip ? pageFlipClip.length : 0f;
-                firstReadSound.PlayDelayed(pageFlipDuration + 0.15f);
-                firstReadSoundScheduled = true;
+                telephone.RingAfter(pageFlipDuration + 0.15f);
             }
         }
 

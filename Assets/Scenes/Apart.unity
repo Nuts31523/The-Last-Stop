@@ -775,6 +775,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7f847af1f46fada4faac2b5c24989178, type: 3}
       insertIndex: -1
       addedObject: {fileID: 44109499}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7f847af1f46fada4faac2b5c24989178, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 44109501}
   m_SourcePrefab: {fileID: 100100000, guid: 7f847af1f46fada4faac2b5c24989178, type: 3}
 --- !u!4 &44109497 stripped
 Transform:
@@ -883,6 +886,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!4 &44109500 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4636263296899842163, guid: 7f847af1f46fada4faac2b5c24989178, type: 3}
+  m_PrefabInstance: {fileID: 44109496}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &44109501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44109498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1468b893adf045d498b23b421eab2551, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastStop.RotaryTelephone
+  ringSound: {fileID: 44109499}
+  handset: {fileID: 44109500}
+  interactionZone: {fileID: 854340472}
+  actionLabel: {fileID: 206919189}
+  heldPosition: {x: 0.2, y: -0.15, z: 0.52}
+  heldRotation: {x: 12, y: -18, z: 55}
 --- !u!1 &50142877
 GameObject:
   m_ObjectHideFlags: 0
@@ -3622,7 +3648,7 @@ GameObject:
   - component: {fileID: 206919190}
   - component: {fileID: 206919189}
   m_Layer: 5
-  m_Name: ReadAction
+  m_Name: InteractionAction
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6902,6 +6928,7 @@ GameObject:
   - component: {fileID: 426872263}
   - component: {fileID: 426872265}
   - component: {fileID: 426872264}
+  - component: {fileID: 426872266}
   m_Layer: 5
   m_Name: KeyOutline
   m_TagString: Untagged
@@ -6967,6 +6994,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 426872262}
   m_CullTransparentMesh: 1
+--- !u!114 &426872266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426872262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: 80
+  m_MinHeight: -1
+  m_PreferredWidth: 80
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &429774743
 GameObject:
   m_ObjectHideFlags: 0
@@ -12505,7 +12554,7 @@ MonoBehaviour:
   readingHint: {fileID: 1402870156}
   playerCursor: {fileID: 2080911615}
   pageFlipSound: {fileID: 812742403}
-  firstReadSound: {fileID: 44109499}
+  telephone: {fileID: 44109501}
 --- !u!114 &812742400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14269,7 +14318,7 @@ GameObject:
   - component: {fileID: 854340473}
   - component: {fileID: 854340472}
   m_Layer: 0
-  m_Name: NoteReadingZone
+  m_Name: SidetableInteractionZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14295,7 +14344,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 812742399}
         m_TargetAssemblyTypeName: TheLastStop.NoteReader, Assembly-CSharp
-        m_MethodName: Open
+        m_MethodName: Interact
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -16953,6 +17002,8 @@ GameObject:
   - component: {fileID: 1068672310}
   - component: {fileID: 1068672312}
   - component: {fileID: 1068672311}
+  - component: {fileID: 1068672314}
+  - component: {fileID: 1068672313}
   m_Layer: 5
   m_Name: InteractionPanel
   m_TagString: Untagged
@@ -17020,6 +17071,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068672309}
   m_CullTransparentMesh: 1
+--- !u!114 &1068672313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068672309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 2
+  m_VerticalFit: 0
+--- !u!114 &1068672314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068672309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 34
+    m_Right: 34
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 16
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1072357621
 GameObject:
   m_ObjectHideFlags: 0
@@ -23308,7 +23399,7 @@ GameObject:
   - component: {fileID: 1402870157}
   - component: {fileID: 1402870156}
   m_Layer: 5
-  m_Name: NoteReadingHint
+  m_Name: SidetableInteractionHint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
