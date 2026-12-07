@@ -13,6 +13,7 @@ namespace TheLastStop
         [SerializeField] private FirstPersonCursor playerCursor;
         [SerializeField] private AudioSource pageFlipSound;
         [SerializeField] private RotaryTelephone telephone;
+        [SerializeField] private PhoneAndNoteScenarioController scenarioController;
 
         private FirstPersonController controller;
         private PlayerInteract playerInteract;
@@ -53,6 +54,9 @@ namespace TheLastStop
                 var pageFlipClip = pageFlipSound ? pageFlipSound.clip : null;
                 float pageFlipDuration = pageFlipClip ? pageFlipClip.length : 0f;
                 telephone.RingAfter(pageFlipDuration + 0.15f);
+
+                if (scenarioController)
+                    scenarioController.OnNoteRead();
             }
         }
 
