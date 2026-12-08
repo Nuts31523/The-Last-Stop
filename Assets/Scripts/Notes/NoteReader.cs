@@ -21,6 +21,7 @@ namespace TheLastStop
         private bool interactWasEnabled;
         private bool hintWasEnabled;
         private bool isOpen;
+        private bool hasTriggeredPhoneCall;
         private int openedFrame;
 
         private void Awake()
@@ -49,8 +50,9 @@ namespace TheLastStop
             readingHint.enabled = false;
             readingView.SetActive(true);
             if (pageFlipSound) pageFlipSound.Play();
-            if (telephone)
+            if (telephone && !hasTriggeredPhoneCall)
             {
+                hasTriggeredPhoneCall = true;
                 var pageFlipClip = pageFlipSound ? pageFlipSound.clip : null;
                 float pageFlipDuration = pageFlipClip ? pageFlipClip.length : 0f;
                 telephone.RingAfter(pageFlipDuration + 0.15f);
