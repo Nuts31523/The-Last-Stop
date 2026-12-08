@@ -29002,6 +29002,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1707385796}
   - component: {fileID: 2180000021}
+  - component: {fileID: 2180000022}
   m_Layer: 0
   m_Name: Level_Lighting
   m_TagString: Untagged
@@ -35969,6 +35970,24 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 68b39a13e1404f3ca0b44a7a78d9d05f, type: 2}
+--- !u!114 &2180000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707385795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 761ba5070060414f9e30a4793fcfe6a5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastStop.ApartmentLightingInstability
+  fixtures:
+  - source: {fileID: 2103064114}
+    diffuser: {fileID: 471071205}
+  - source: {fileID: 1507271343}
+    diffuser: {fileID: 1157323395}
+  maximumInstability: 60
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
