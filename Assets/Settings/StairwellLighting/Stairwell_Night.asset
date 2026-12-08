@@ -103,6 +103,28 @@ MonoBehaviour:
   rounded:
     m_OverrideState: 0
     m_Value: 0
+--- !u!114 &-7825213610414365432
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86cebbdfdb0737144aba1ae95f51e735, type: 3}
+  m_Name: PSXPixelizationVolume
+  m_EditorClassIdentifier: Assembly-CSharp::PSXPixelizationVolume
+  active: 1
+  enabled:
+    m_OverrideState: 1
+    m_Value: 1
+  renderScale:
+    m_OverrideState: 1
+    m_Value: 0.5
+  colorDepth:
+    m_OverrideState: 1
+    m_Value: 6
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,6 +144,7 @@ MonoBehaviour:
   - {fileID: -6140674740930975121}
   - {fileID: -3177467222355582856}
   - {fileID: -4958316140832860655}
+  - {fileID: -7825213610414365432}
 --- !u!114 &1534167820302174418
 MonoBehaviour:
   m_ObjectHideFlags: 3
