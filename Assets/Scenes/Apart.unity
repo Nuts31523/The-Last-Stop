@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.012
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.20392157, g: 0.19215686, b: 0.17647059, a: 1}
+  m_AmbientSkyColor: {r: 0.3137255, g: 0.29803923, b: 0.2784314, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -27270,13 +27270,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1558248711}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.08617464, y: 0.7018361, z: -0.08617464, w: 0.7018361}
+  m_LocalRotation: {x: 0.1217698, y: 0.2140636, z: -0.0269052, w: 0.9688267}
   m_LocalPosition: {x: 0.38, y: 0.18, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 849701976}
-  m_LocalEulerAnglesHint: {x: 14, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 14.3276, y: 24.9188, z: 0}
 --- !u!114 &1558248713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27317,10 +27317,10 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.54901961, g: 0.67058824, b: 0.78431373, a: 1}
-  m_Intensity: 0.65
-  m_Range: 3.5
-  m_SpotAngle: 82
-  m_InnerSpotAngle: 52
+  m_Intensity: 0.7
+  m_Range: 4.25
+  m_SpotAngle: 60
+  m_InnerSpotAngle: 38
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -29001,6 +29001,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1707385796}
+  - component: {fileID: 2180000021}
+  - component: {fileID: 2180000022}
   m_Layer: 0
   m_Name: Level_Lighting
   m_TagString: Untagged
@@ -32671,7 +32673,7 @@ Transform:
   m_GameObject: {fileID: 1933888336}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.64, z: 0}
+  m_LocalPosition: {x: 0, y: 2.61, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32717,7 +32719,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.89019608, b: 0.74117647, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 1.65
   m_Range: 5.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -35951,6 +35953,41 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.02, y: 0.019999994, z: 0.019999996}
   m_Center: {x: 0, y: 0.000000014901161, z: -9.313226e-10}
+--- !u!114 &2180000021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707385795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 30
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 68b39a13e1404f3ca0b44a7a78d9d05f, type: 2}
+--- !u!114 &2180000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707385795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 761ba5070060414f9e30a4793fcfe6a5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastStop.ApartmentLightingInstability
+  fixtures:
+  - source: {fileID: 2103064114}
+    diffuser: {fileID: 471071205}
+  - source: {fileID: 1507271343}
+    diffuser: {fileID: 1157323395}
+  maximumInstability: 60
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
